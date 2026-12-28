@@ -1,12 +1,34 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#101010">
 	<title>Decayed</title>
 	<style>
+		:root {
+			color-scheme: dark;
+
+			--color-background: #080808;
+			--color-surface: #171717;
+			--color-surface-raised: #222222;
+			--color-border: #383838;
+			--color-text: #e5e5e5;
+			--color-muted: #888888;
+			--color-accent: #8b2020;
+			--color-accent-hover: #ad3030;
+			--font-ui: "Sans Serif Collection", "Segoe UI", sans-serif;
+			--font-mono: "Consolas", monospace;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
 		html {
-			width: 100dvw;
-			height: 100dvh;
+			width: 100%;
+			height: 100%;
+			overflow: hidden;
 		}
 
 		body {
@@ -15,18 +37,190 @@
 			width: 100%;
 			height: 100%;
 			margin: 0;
+			overflow: hidden;
 
-			font-family: "Sans Serif Collection", sans-serif;
+			font-family: var(--font-ui);
+			font-size: 13px;
+			color: var(--color-text);
+			background-color: var(--color-background);
+
+			user-select: none;
+		}
+
+		button {
+			font: inherit;
+		}
+
+		#game-hud {
+			display: block;
+			position: absolute;
+			inset: 0;
+			z-index: 1;
+			pointer-events: none;
+		}
+
+		#game-hud > .window {
+			display: flex;
+			flex-direction: column;
+			position: relative;
+			left: 50px;
+			top: 50px;
+
+			width: 320px;
+			height: 240px;
+
+			overflow: hidden;
+			pointer-events: auto;
+
+			background-color: var(--color-surface);
+			border: 1px solid var(--color-border);
+			border-radius: 4px;
+
+			box-shadow:
+					0 8px 32px #00000099,
+					0 1px 2px #ffffff12;
+		}
+
+		#game-hud > .window > .title-bar {
+			display: flex;
+			flex: 0 0 34px;
+			align-items: center;
+
+			padding: 0 6px 0 12px;
+
+			color: var(--color-text);
+			background: linear-gradient(
+					90deg,
+					#541919,
+					#321313
+			);
+
+			border-bottom: 1px solid #6d2929;
+			cursor: default;
+
+			> .split {
+				display: flex;
+				flex: 1;
+				flex-direction: row;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+				min-width: 0;
+			}
+
+			> .split > span {
+				overflow: hidden;
+				font-weight: 600;
+				letter-spacing: 0.3px;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			> .split > div {
+				display: flex;
+				flex-direction: row;
+				gap: 4px;
+			}
+		}
+
+		#game-hud > .window > .title-bar button {
+			display: grid;
+			place-items: center;
+
+			width: 24px;
+			height: 22px;
+			padding: 0;
+
+			color: var(--color-text);
+			background: #ffffff0d;
+			border: 1px solid #ffffff20;
+			border-radius: 2px;
+
+			font-size: 12px;
+			cursor: pointer;
+
+			transition:
+					background-color 120ms ease,
+					border-color 120ms ease;
+		}
+
+		#game-hud > .window > .title-bar button:hover {
+			background-color: #ffffff24;
+			border-color: #ffffff50;
+		}
+
+		#game-hud > .window > .title-bar button:active {
+			background-color: #00000050;
+		}
+
+		#game-hud > .window > .title-bar button:last-child:hover {
+			background-color: #a52b2b;
+			border-color: #d34b4b;
+		}
+
+		#game-hud > .window > .content {
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			gap: 8px;
+
+			padding: 12px;
+			overflow: auto;
+
+			background-color: var(--color-surface);
 		}
 
 		#game-canvas {
+			display: block;
 			flex: 1 1;
+			min-width: 0;
+			min-height: 0;
+
+			width: 100%;
+			height: 100%;
+
 			background-color: #000000;
+			image-rendering: pixelated;
+		}
+
+		button:focus-visible {
+			outline: 2px solid #d34b4b;
+			outline-offset: 2px;
+		}
+
+		@media (max-width: 480px) {
+			#game-hud > .window {
+				left: 12px;
+				top: 12px;
+				width: min(320px, calc(100vw - 24px));
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			* {
+				transition: none !important;
+			}
 		}
 	</style>
 </head>
 <body>
-	<canvas id="game-canvas" width="600" height="400"></canvas>
-	<script type="module" src="src/index.ts"></script>
+<div id="game-hud">
+	<div class="window">
+		<div class="title-bar">
+			<div class="split">
+				<span>Decayed</span>
+				<div>
+					<button type="button" aria-label="Minimize" title="Minimize">_</button>
+					<button type="button" aria-label="Close" title="Close">×</button>
+				</div>
+			</div>
+		</div>
+		<div class="content"></div>
+	</div>
+</div>
+
+<canvas id="game-canvas" width="600" height="400"></canvas>
+
+<script type="module" src="src/index.ts"></script>
 </body>
 </html>
