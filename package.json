@@ -1,0 +1,31 @@
+{
+	"name": "decayed",
+	"version": "1.0.0",
+	"description": "A 3D engine for exploration maps",
+	"keywords": [
+		"infra",
+		"decayed",
+		"exploration"
+	],
+	"homepage": "https://github.com/sundkvistdev/Decayed#readme",
+	"bugs": {
+		"url": "https://github.com/sundkvistdev/Decayed/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/sundkvistdev/Decayed.git"
+	},
+	"license": "GPL-3.0-only",
+	"author": "samsoft",
+	"type": "module",
+	"main": "src/index.ts",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"dev": "npx vite"
+	},
+	"devDependencies": {
+		"typescript": "^7.1.2",
+		"vite": "^8.4.6",
+		"vite-plugin-glsl": "^1.6.4"
+	}
+}
